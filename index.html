@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MBTI 성격 유형 테스트</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- 시작 화면 -->
+    <section id="screen-intro" class="screen active">
+      <div class="card">
+        <h1>MBTI 성격 유형 테스트</h1>
+        <p class="subtitle">12개의 질문에 답하고 나의 성격 유형을 알아보세요.</p>
+        <button id="btn-start" class="btn btn-primary">테스트 시작하기</button>
+        <button id="btn-view-stats" class="btn btn-ghost">전체 통계 보기</button>
+      </div>
+    </section>
+
+    <!-- 퀴즈 화면 -->
+    <section id="screen-quiz" class="screen">
+      <div class="card">
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <span id="progress-label" class="progress-label">1 / 12</span>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+
+        <div class="options">
+          <button id="option-a" class="option-btn"></button>
+          <button id="option-b" class="option-btn"></button>
+        </div>
+
+        <button id="btn-prev" class="btn btn-ghost btn-small">이전 질문</button>
+      </div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="screen-result" class="screen">
+      <div class="card">
+        <div id="result-capture" class="result-capture">
+          <p class="result-kicker">당신의 MBTI 유형은</p>
+          <h1 id="result-type" class="result-type"></h1>
+          <h2 id="result-nickname" class="result-nickname"></h2>
+          <p id="result-description" class="result-description"></p>
+
+          <div class="result-grid">
+            <div class="result-block">
+              <h3>강점</h3>
+              <ul id="result-strengths"></ul>
+            </div>
+            <div class="result-block">
+              <h3>약점</h3>
+              <ul id="result-weaknesses"></ul>
+            </div>
+          </div>
+
+          <div class="result-block">
+            <h3>추천 직업</h3>
+            <div id="result-careers" class="tag-list"></div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-save-image" class="btn btn-primary">이미지로 저장</button>
+          <button id="btn-share" class="btn btn-secondary">공유하기</button>
+        </div>
+        <div class="result-actions">
+          <button id="btn-view-stats-2" class="btn btn-ghost">전체 통계 보기</button>
+          <button id="btn-retry" class="btn btn-ghost">다시 테스트하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 통계 화면 -->
+    <section id="screen-stats" class="screen">
+      <div class="card">
+        <h2>지금까지의 MBTI 유형 분포</h2>
+        <p id="stats-empty" class="subtitle">아직 저장된 테스트 결과가 없습니다.</p>
+        <div id="stats-chart" class="stats-chart"></div>
+        <p id="stats-total" class="stats-total"></p>
+        <button id="btn-back-home" class="btn btn-ghost">처음으로 돌아가기</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/vendor/html-to-image.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/types.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
